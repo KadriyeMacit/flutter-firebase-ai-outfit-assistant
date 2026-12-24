@@ -12,5 +12,9 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // Hybrid inference: on-device model channel (see OnDeviceChannel.swift).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OnDeviceChannel") {
+      OnDeviceChannel.register(with: registrar.messenger())
+    }
   }
 }

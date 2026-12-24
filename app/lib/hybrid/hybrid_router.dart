@@ -1,4 +1,5 @@
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:flutter/foundation.dart';
 
 import '../ai/model_provider.dart';
 import 'on_device_channel.dart';
@@ -30,13 +31,18 @@ class HybridRouter {
   final OnDeviceChannel onDevice;
   final ModelProvider models;
 
-  /// The on-device model accepts up to 4000 tokens per request. A rough
+  /// The on-device models accept about 4000 tokens per request (Gemini Nano:
+  /// 4000, Apple Foundation Models: 4096). A rough
   /// character limit sends long requests straight to the cloud; tune it to
   /// your own measurements.
   final int maxOnDeviceChars;
 
-  /// Firebase AI Logic on-device inference uses Gemini Nano.
-  static const onDeviceModelName = 'gemini-nano';
+  /// Android uses Gemini Nano through Firebase AI Logic; iOS uses Apple's
+  /// on-device Foundation Models.
+  static String get onDeviceModelName =>
+      defaultTargetPlatform == TargetPlatform.iOS
+      ? 'apple-foundation-model'
+      : 'gemini-nano';
 
   /// The model that will run for the current mode and device status.
   Future<String> activeModelName({
@@ -86,7 +92,8 @@ class HybridRouter {
         if (!await onDevice.isAvailable()) {
           throw StateError(
             'The on-device model is not available on this device. '
-            'Android needs a device that supports Gemini Nano.',
+            'Android needs Gemini Nano; iOS needs iOS 26+ with Apple '
+            'Intelligence turned on.',
           );
         }
         return device();

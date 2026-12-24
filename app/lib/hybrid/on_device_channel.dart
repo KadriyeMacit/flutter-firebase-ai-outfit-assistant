@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 /// does not offer hybrid mode, so we build the bridge ourselves:
 /// - Android: Firebase AI Logic hybrid SDK with Gemini Nano
 ///   (android/.../MainActivity.kt).
+/// - iOS: Apple Foundation Models (ios/Runner/OnDeviceChannel.swift).
 class OnDeviceChannel {
   static const _channel = MethodChannel('outfit_assistant/on_device');
 
@@ -12,7 +13,7 @@ class OnDeviceChannel {
     try {
       return await _channel.invokeMethod<String>('status') ?? 'UNAVAILABLE';
     } on MissingPluginException {
-      return 'UNAVAILABLE'; // iOS, web, or any platform without the channel
+      return 'UNAVAILABLE'; // web, desktop, or any platform without the channel
     } on PlatformException {
       return 'UNAVAILABLE';
     }
