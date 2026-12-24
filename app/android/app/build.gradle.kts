@@ -50,3 +50,11 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Firebase AI Logic hybrid inference (experimental). For versions, see:
+// https://firebase.google.com/docs/ai-logic/hybrid/android/get-started
+dependencies {
+    implementation("com.google.firebase:firebase-ai:18.3.0")
+    implementation("com.google.firebase:firebase-ai-ondevice:16.0.0-beta09")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+}
