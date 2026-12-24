@@ -1,0 +1,14 @@
+name: outfit_shared
+description: Schemas shared by the app and the server.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  schemantic: ^1.0.0
+
+dev_dependencies:
+  build_runner: any
+  schemantic_builder: any
